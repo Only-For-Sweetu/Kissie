@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise For You!</title>
+
+    <!-- Google Fonts Links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Short+Stack&family=Homemade+Apple&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zeyada&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- General Body Styles --- */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fde2e4; /* A soft pink background to blend the sections */
+            font-family: 'Short Stack', cursive;
+        }
+
+        /* --- Part 1: Love Letter Styles --- */
+        #part1 {
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(rgba(255, 204, 218, 0.9), rgba(255, 255, 255, 0.58)), url(https://placehold.co/1920x1080/ffcad4/ffcad4?text=Background);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        #part1 .box {
+            position: relative;
+            width: 600px;
+            height: 350px;
+            background: rgba(253, 233, 234, 0.9);
+            border-radius: 5px;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #part1 .gifs_left {
+            position: absolute;
+            width: 92px;
+            bottom: -25px;
+            left: -16px;
+        }
+
+        #part1 .gifs_right {
+            position: absolute;
+            width: 92px;
+            top: -54px;
+            right: -33px;
+        }
+
+        #part1 .gifs_left img,
+        #part1 .gifs_right img {
+            width: 100%;
+        }
+
+        #part1 .mail {
+            width: 550px;
+            height: 300px;
+            border: 2px dashed rgb(167, 32, 71);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        #part1 .heart {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        #part1 .heart img {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            /* Using a placeholder for the heart image */
+            content: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="red"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+        }
+        
+        #part1 .heart img:nth-child(1) { transform: rotate(-25deg) translate(10px, 10px); }
+        #part1 .heart img:nth-child(2) { width: 25px; height: 25px; transform: rotate(-5deg) translate(3px, 50px); }
+        #part1 .heart img:nth-child(3) { width: 25px; height: 25px; transform: rotate(5deg) translate(70px, 5px); }
+        #part1 .heart img:nth-child(4) { right: 60px; bottom: 60px; transform: rotate(25deg); }
+        #part1 .heart img:nth-child(5) { width: 25px; height: 25px; right: 110px; bottom: 80px; transform: rotate(5deg); }
+
+        #part1 .content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        #part1 .content .title {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 50px;
+            overflow: hidden;
+        }
+
+        #part1 .content .title h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 35px;
+            color: rgb(181, 12, 17);
+            opacity: 0;
+            transform: translateY(-40px);
+            transition: 2s;
+        }
+
+        #part1:hover .title h2 {
+            opacity: 1;
+            transform: translateY(0px);
+        }
+
+        #part1 .content p {
+            padding: 0px 45px;
+            font-size: 20px;
+            font-family: 'Dancing Script', cursive;
+            opacity: 0;
+            transition: all 1s;
+        }
+
+        #part1:hover .content p {
+            animation: text1 2s forwards ease-in-out;
+        }
+        
+        @keyframes text1 {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @media screen and (max-width: 658px) {
+            #part1 .box { width: 307px; height: 432px; padding: 24px; }
+            #part1 .gifs_left { bottom: -16px; left: -37px; }
+            #part1 .gifs_right { top: -34px; right: -33px; }
+            #part1 .mail { width: 100%; height: 407px; }
+            #part1 .content .title h2 { font-size: 2rem; }
+            #part1:hover .title h2 { transform: translateY(1px); }
+            #part1 .content p { padding: 21px 40px; font-size: 1rem; }
+            #part1 .gifs_left { bottom: -69px; left: -37px; }
+        }
+
+        /* --- Part 2: Draggable Notes Styles --- */
+        #part2 {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url("https://www.psdgraphics.com/wp-content/uploads/2022/01/white-math-paper-texture.jpg");
+            background-position: center center;
+            position: relative; /* Needed for paper positioning */
+            overflow: hidden; /* To contain papers */
+        }
+
+        #part2 .paper {
+            background-image: url("https://i0.wp.com/textures.world/wp-content/uploads/2018/10/2-Millimeter-Paper-Background-copy.jpg?ssl=1");
+            background-size: 500px;
+            background-position: center center;
+            padding: 20px 100px;
+            transform: rotateZ(-5deg);
+            box-shadow: 1px 15px 20px 0px rgba(0, 0, 0, 0.5);
+            position: absolute; /* Changed to absolute for dragging */
+        }
+
+        #part2 .paper.heart {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        #part2 .paper.image {
+            padding: 10px;
+        }
+
+        #part2 .paper.image p {
+            font-size: 30px;
+        }
+
+        #part2 img {
+            max-height: 200px;
+            width: 100%;
+            user-select: none;
+        }
+
+        #part2 .paper.heart::after {
+            content: "";
+            background-image: url('https://cdn.pixabay.com/photo/2016/03/31/19/25/cartoon-1294994__340.png');
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-size: 150px;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 0.6;
+        }
+
+        #part2 p {
+            font-family: 'Zeyada';
+            font-size: 50px;
+            color: rgb(0, 0, 100);
+            opacity: 0.75;
+            user-select: none;
+        }
+
+        /* --- Loader Styles --- */
+        .loader-wrapper {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+        }
+
+        .loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            perspective: 800px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translate(-50%, -50%);
+        }
+
+        .box-heart {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: loaderElectron 0.5s alternate infinite;
+            z-index: -1;
+        }
+
+        .heartLoader {
+             /* Using a placeholder for the heart image */
+            content: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="red"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            width: 120px;
+            height: 120px;
+            filter: drop-shadow(0 0 10px red) drop-shadow(0 0 40px red) drop-shadow(0 0 60px red);
+        }
+
+        @keyframes loaderElectron {
+            0% { transform: scale(0.9); }
+            100% { transform: scale(1.1); }
+        }
+
+        .inner { position: absolute; box-sizing: border-box; width: 100%; height: 100%; border-radius: 50%; }
+        .inner.one { left: 0%; top: 0%; animation: rotate-one calc(var(--i) * 1s) linear infinite; border-bottom: 4px solid red; border-right: 4px solid red; filter: drop-shadow(0 0 5px red); }
+        .inner.two { right: 0%; top: 0%; animation: rotate-two calc(var(--i) * 1s) linear infinite; border-right: 4px solid red; border-top: 4px solid red; filter: drop-shadow(0 0 5px red); }
+        .inner.three { right: 0%; bottom: 0%; animation: rotate-three calc(var(--i) * 1s) linear infinite; border-top: 4px solid red; border-left: 4px solid red; filter: drop-shadow(0 0 10px red); }
+        
+        .inner::before {
+            position: absolute;
+            content: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="red"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            width: 30px;
+            height: 30px;
+        }
+        .inner.one::before { top: 40%; transform: translate(-50%, 30%); }
+        .inner.two::before { right: 50%; bottom: 0; transform: translate(30%, 50%); }
+        .inner.three::before { right: 2px; top: 50%; transform: translate(50%, -120%); }
+
+        @keyframes rotate-one { 0% { transform: rotateX(35deg) rotateY(-45deg) rotateZ(0deg); } 100% { transform: rotateX(35deg) rotateY(-45deg) rotateZ(360deg); } }
+        @keyframes rotate-two { 0% { transform: rotateX(50deg) rotateY(10deg) rotateZ(0deg); } 100% { transform: rotateX(50deg) rotateY(10deg) rotateZ(360deg); } }
+        @keyframes rotate-three { 0% { transform: rotateX(35deg) rotateY(55deg) rotateZ(0deg); } 100% { transform: rotateX(35deg) rotateY(55deg) rotateZ(360deg); } }
+
+        /* --- Footer and Music Button Styles --- */
+        #copy {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            z-index: 100;
+        }
+
+        #copy a {
+            text-decoration: none;
+            color: #191919d7;
+        }
+
+        #copy p {
+            color: #6a0c1a;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #ff69b4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, background 0.3s ease;
+            z-index: 100;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-btn i {
+            font-size: 24px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- --- Global Elements (Loader, Music Button) --- -->
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="inner one" style="--i:1;"></div>
+            <div class="inner two" style="--i:1;"></div>
+            <div class="inner three" style="--i:1;"></div>
+            <div class="box-heart">
+                <div class="heartLoader"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Music Player Button (Note: Requires an 'my.mp3' file to work) -->
+    <div class="music-btn" id="musicBtn">
+        <i class="fa-solid fa-play"></i>
+    </div>
+
+    <!-- --- Section 1: Love Letter --- -->
+    <section id="part1">
+        <div class="box">
+            <div class="mail">
+                <div class="heart">
+                    <img alt="heart"><img alt="heart"><img alt="heart"><img alt="heart"><img alt="heart">
+                </div>
+                <div class="content">
+                    <div class="title">
+                        <h2>To You!</h2>
+                    </div>
+                    <p>
+                        You may not realize it, but you live in every heartbeat of mine.
+                        When you smile, it feels like the whole world is filled with light. When you're sad, my heart
+                        aches with you. Every time I look at you, I want to say I have fallen deeply in love with
+                        you.
+                        My love is like unspoken words, incomplete without you. This friendship is beautiful, but my
+                        heart whispers every moment I wish I could make you feel the depth of my love!❤️
+                    </p>
+                    <div class="gifs_left">
+                        <img src="https://media.giphy.com/media/YKUvclrGYmDKXwtphf/giphy.gif" alt="animated heart">
+                    </div>
+                    <div class="gifs_right">
+                        <img src="https://media.giphy.com/media/YKUvclrGYmDKXwtphf/giphy.gif" alt="animated heart">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Section 2: Draggable Notes --- -->
+    <section id="part2">
+        <div class="paper heart"></div>
+        <div class="paper image">
+            <p> and I fallen in</p>
+            <p>Love with You 😍 </p>
+            <img src="https://iili.io/HSzXpzg.jpg" alt="cute illustration"/>
+        </div>
+        <div class="paper image">
+             <p>How can you be</p>
+             <p> so cute ❤️</p>
+            <img src="https://iili.io/HSzXyXa.jpg" alt="cute illustration"/>
+        </div>
+        <div class="paper image">
+            <p>You are...</p>
+            <img src="https://iili.io/HSzXbmF.jpg" alt="cute illustration"/>
+        </div>
+        <div class="paper red">
+            <p class="p1"> and My Favorite</p>
+            <p class="p2">Person 😍</p>
+        </div>
+        <div class="paper">
+            <p class="p1">You are Cute &</p>
+            <p class="p1">Amazing <span style="color: red !important;">❤️</span></p>
+        </div>
+        <div class="paper">
+            <p class="p1">Drag the papers to move!</p>
+        </div>
+    </section>
+
+    <!-- --- Global Footer --- -->
+    <div id="copy">
+        <p>Made By ~ <a href="https://www.instagram.com/w4s_kunal/" target="_blank" rel="noopener noreferrer">@w4s_kunal</a> & Saravanan</p>
+    </div>
+
+    <!-- --- Scripts --- -->
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/js/all.min.js"></script>
+    <script>
+        // --- Page Loader Script ---
+        $(window).on('load', function (event) {
+            $('body').removeClass('preloading');
+            // Make the loader stay a bit longer to see the animation
+            $('.loader-wrapper').delay(2000).fadeOut('slow');
+        });
+
+        // --- Music Player Script ---
+        // Note: This needs a file named 'my.mp3' in the same directory to play music.
+        document.addEventListener('DOMContentLoaded', () => {
+            const musicBtn = document.getElementById('musicBtn');
+            if (musicBtn) {
+                // Creating a dummy audio context to allow autoplay in some browsers after user interaction
+                let audio;
+                try {
+                   audio = new Audio('my.mp3');
+                   audio.loop = true;
+                } catch(e) {
+                    console.error("Could not create audio element. Music will not play.", e);
+                }
+
+                let isPlaying = false;
+
+                musicBtn.addEventListener('click', () => {
+                    if(!audio) return;
+                    
+                    isPlaying = !isPlaying;
+                    if (isPlaying) {
+                        audio.play();
+                        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                        musicBtn.style.background = '#ff4d6d';
+                    } else {
+                        audio.pause();
+                        musicBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                        musicBtn.style.background = '#ff69b4';
+                    }
+                });
+            }
+        });
+
+        // --- Draggable Paper Script ---
+        let highestZ = 1;
+
+        class Paper {
+            holdingPaper = false;
+            mouseTouchX = 0;
+            mouseTouchY = 0;
+            mouseX = 0;
+            mouseY = 0;
+            prevMouseX = 0;
+            prevMouseY = 0;
+            velX = 0;
+            velY = 0;
+            rotation = Math.random() * 30 - 15;
+            currentPaperX = 0;
+            currentPaperY = 0;
+            rotating = false;
+
+            init(paper) {
+                const moveHandler = (e) => {
+                    let clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                    let clientY = e.clientY || (e.touches && e.touches[0].clientY);
+
+                    if (!this.rotating) {
+                        this.mouseX = clientX;
+                        this.mouseY = clientY;
+                        this.velX = this.mouseX - this.prevMouseX;
+                        this.velY = this.mouseY - this.prevMouseY;
+                    }
+
+                    if (this.holdingPaper) {
+                        if (!this.rotating) {
+                            this.currentPaperX += this.velX;
+                            this.currentPaperY += this.velY;
+                        }
+                        this.prevMouseX = this.mouseX;
+                        this.prevMouseY = this.mouseY;
+                        paper.style.transform = `translateX(${this.currentPaperX}px) translateY(${this.currentPaperY}px) rotateZ(${this.rotation}deg)`;
+                    }
+                };
+
+                const downHandler = (e) => {
+                    if (this.holdingPaper) return;
+                    this.holdingPaper = true;
+                    
+                    paper.style.zIndex = highestZ;
+                    highestZ += 1;
+                    
+                    let clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                    let clientY = e.clientY || (e.touches && e.touches[0].clientY);
+
+                    this.mouseTouchX = clientX;
+                    this.mouseTouchY = clientY;
+                    this.prevMouseX = clientX;
+                    this.prevMouseY = clientY;
+                };
+
+                const upHandler = () => {
+                    this.holdingPaper = false;
+                    this.rotating = false;
+                };
+
+                // Mouse Events
+                document.addEventListener('mousemove', moveHandler);
+                paper.addEventListener('mousedown', downHandler);
+                window.addEventListener('mouseup', upHandler);
+                
+                // Touch Events
+                document.addEventListener('touchmove', moveHandler);
+                paper.addEventListener('touchstart', downHandler);
+                window.addEventListener('touchend', upHandler);
+            }
+        }
+        
+        // IMPORTANT: Select only papers from the second section
+        const papers = Array.from(document.querySelectorAll('#part2 .paper'));
+        
+        papers.forEach(paper => {
+            const p = new Paper();
+            p.init(paper);
+        });
+    </script>
+</body>
+
+</html>
